@@ -119,9 +119,6 @@
         <button type="button" class="btn btn-primary btn-lg" id="heroRegisterBtn">
           <span data-i18n="hero.ctaRegister">Inscrever-se</span>
         </button>
-        <button type="button" class="btn btn-outline" id="heroCalendarBtn">
-          <span data-i18n="hero.ctaCalendar">Adicionar à Agenda (.ics)</span>
-        </button>
         <a
           class="btn btn-outline"
           id="heroGoogleCal"
@@ -179,34 +176,6 @@
         </div>
       </div>
 
-      <div class="schedule-controls">
-        <div class="pill-tabs" id="scheduleFilters" role="group" aria-label="Filtrar agenda">
-          <button type="button" class="pill-btn active" data-lab-filter="all" data-i18n="schedule.filterAll">Tudo</button>
-          <button type="button" class="pill-btn" data-lab-filter="labgeo" data-i18n="schedule.filterLabGeo">LabGeo (IEI)</button>
-          <button type="button" class="pill-btn" data-lab-filter="labge" data-i18n="schedule.filterLabGE">LabGE (IEE)</button>
-          <button type="button" class="pill-btn" data-lab-filter="general" data-i18n="schedule.filterGeneral">Abertura / Mesa</button>
-        </div>
-
-        <div class="schedule-tools">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input
-              type="search"
-              id="scheduleSearch"
-              placeholder="Buscar palestrante, BASM, ANADEM..."
-              aria-label="Buscar palestras"
-            />
-          </div>
-
-          <button type="button" class="btn btn-outline btn-sm" id="scheduleDownloadAll" data-i18n="schedule.downloadAllIcs">
-            Salvar Evento (.ics)
-          </button>
-        </div>
-      </div>
-
       <div class="tz-strip" id="scheduleTzStrip">
         <span data-i18n="schedule.tzPrefix">Horário oficial: Brasília (BRT / UTC-3)</span>
         <span class="tz-local-badge" id="scheduleVisitorTz"></span>
@@ -214,13 +183,6 @@
 
       <div class="schedule-list" id="scheduleList">
         <!-- Populated by schedule.js -->
-      </div>
-
-      <div class="schedule-empty" id="scheduleEmpty" hidden>
-        <p data-i18n="schedule.noResults">Nenhuma atividade encontrada com esse filtro.</p>
-        <button type="button" class="btn btn-outline btn-sm" id="scheduleClearFilters" data-i18n="schedule.clearFilters">
-          Limpar filtros
-        </button>
       </div>
     </section>
 
@@ -285,10 +247,7 @@
       <p class="modal-body" data-i18n="modal.body2"></p>
 
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="modalSaveCalBtn" data-i18n="modal.btnSaveCalendar">
-          Baixar Lembrete (.ics)
-        </button>
-        <button type="button" class="btn btn-outline" id="modalCloseBtn" data-i18n="modal.btnClose">
+        <button type="button" class="btn btn-primary" id="modalCloseBtn" data-i18n="modal.btnClose">
           Fechar
         </button>
       </div>
@@ -340,9 +299,6 @@
 
       <div class="talk-modal-footer">
         <div class="talk-modal-actions">
-          <button type="button" class="btn btn-outline btn-sm" id="talkModalIcsBtn" data-i18n="schedule.addTalkIcs">
-            Salvar palestra (.ics)
-          </button>
           <span id="talkModalSlidesWrap"></span>
         </div>
         <div class="talk-modal-nav">
