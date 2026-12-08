@@ -1,16 +1,11 @@
 /**
- * Filterable, Searchable Workshop Schedule + Speaker Photo & Abstract Modal + .ics Calendar Export
+ * Workshop Schedule + Speaker Photo & Abstract Modal + Google Calendar Link
  */
 (function () {
   const data = window.WORKSHOP_DATA;
   if (!data || !Array.isArray(data.schedule)) return;
 
   const listEl = document.getElementById("scheduleList");
-  const emptyEl = document.getElementById("scheduleEmpty");
-  const filterBtns = document.querySelectorAll("[data-lab-filter]");
-  const searchInput = document.getElementById("scheduleSearch");
-  const clearFiltersBtn = document.getElementById("scheduleClearFilters");
-  const downloadAllBtn = document.getElementById("scheduleDownloadAll");
   const heroGoogleCalLink = document.getElementById("heroGoogleCal");
   const visitorTzEl = document.getElementById("scheduleVisitorTz");
 
@@ -32,14 +27,11 @@
   const talkModalPlaceholderBadge = document.getElementById("talkModalPlaceholderBadge");
   const talkModalAbstract = document.getElementById("talkModalAbstract");
   const talkModalKeywords = document.getElementById("talkModalKeywords");
-  const talkModalIcsBtn = document.getElementById("talkModalIcsBtn");
   const talkModalSlidesWrap = document.getElementById("talkModalSlidesWrap");
   const talkModalPrevBtn = document.getElementById("talkModalPrevBtn");
   const talkModalNextBtn = document.getElementById("talkModalNextBtn");
 
   let currentLang = "pt";
-  let activeLab = "all";
-  let searchQuery = "";
   let activeModalTalkId = null;
 
   const talkSequence = data.schedule.filter((item) => !item.isBreak).map((item) => item.id);
@@ -66,97 +58,18 @@
     }
   }
 
-  function toICSDate(isoStr) {
+  function toGoogleCalDate(isoStr) {
     const dt = new Date(isoStr);
     if (Number.isNaN(dt.getTime())) return "";
     return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-  }
-
-  function escapeICS(str) {
-    return String(str || "")
-      .replace(/\\/g, "\\\\")
-      .replace(/\n/g, "\\n")
-      .replace(/,/g, "\\,")
-      .replace(/;/g, "\\;");
-  }
-
-  function triggerICSDownload(filename, summary, description, location, startISO, endISO, uid) {
-    const dtStart = toICSDate(startISO);
-    const dtEnd = toICSDate(endISO);
-    const dtStamp = toICSDate(new Date().toISOString());
-    if (!dtStart || !dtEnd) return;
-
-    const lines = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//LabGeo & LabGE ITA//WS LESSONIA//PT",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      `UID:${uid}@ws-lessonia.ita.br`,
-      `DTSTAMP:${dtStamp}`,
-      `DTSTART:${dtStart}`,
-      `DTEND:${dtEnd}`,
-      `SUMMARY:${escapeICS(summary)}`,
-      `DESCRIPTION:${escapeICS(description)}`,
-      `LOCATION:${escapeICS(location)}`,
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ];
-
-    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function downloadEventICS() {
-    const ev = data.event;
-    const t = data.i18n[currentLang];
-    const summary = `WS LESSONIA ${ev.edition} — ${t.hero.subtitle}`;
-    const desc = `${t.about.p1}${ev.isDraft ? ` (${t.schedule.draftNoticeTitle})` : ""}`;
-    const loc = `${ev.venue.room[currentLang] || ev.venue.room.pt}, ${ev.venue.address}`;
-    triggerICSDownload(
-      `ws-lessonia-${ev.edition}.ics`,
-      summary,
-      desc,
-      loc,
-      ev.dateISO,
-      ev.endISO,
-      `ws-lessonia-${ev.edition}`
-    );
-  }
-
-  function downloadTalkICS(talk) {
-    const ev = data.event;
-    const title = talk.title[currentLang] || talk.title.pt;
-    const summary = `[WS LESSONIA ${ev.edition}] ${title}`;
-    const desc = `${talk.speaker ? `${talk.speaker} — ` : ""}${
-      talk.abstract[currentLang] || talk.abstract.pt
-    }`;
-    const loc = `${ev.venue.room[currentLang] || ev.venue.room.pt}, ITA`;
-    triggerICSDownload(
-      `ws-lessonia-${talk.id}.ics`,
-      summary,
-      desc,
-      loc,
-      talk.startISO,
-      talk.endISO,
-      `ws-lessonia-${ev.edition}-${talk.id}`
-    );
   }
 
   function updateGoogleCalendarLink() {
     if (!heroGoogleCalLink) return;
     const ev = data.event;
     const t = data.i18n[currentLang];
-    const start = toICSDate(ev.dateISO);
-    const end = toICSDate(ev.endISO);
+    const start = toGoogleCalDate(ev.dateISO);
+    const end = toGoogleCalDate(ev.endISO);
     const title = encodeURIComponent(`WS LESSONIA ${ev.edition} — ${t.hero.subtitle}`);
     const details = encodeURIComponent(t.about.p1);
     const location = encodeURIComponent(
@@ -169,29 +82,6 @@
     if (!visitorTzEl) return;
     const t = data.i18n[currentLang];
     visitorTzEl.textContent = `${t.schedule.tzVisitorPrefix} ${visitorTz}`;
-  }
-
-  function matchesFilters(item) {
-    if (activeLab !== "all" && item.lab !== activeLab) return false;
-    if (searchQuery.trim()) {
-      const q = searchQuery.trim().toLowerCase();
-      const haystack = [
-        item.title.pt,
-        item.title.en,
-        item.speaker,
-        item.affiliation,
-        item.track.pt,
-        item.track.en,
-        item.abstract.pt,
-        item.abstract.en,
-        ...(item.keywords.pt || []),
-        ...(item.keywords.en || []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!haystack.includes(q)) return false;
-    }
-    return true;
   }
 
   function labBadgeLabel(lab) {
@@ -429,11 +319,6 @@
     }
   });
 
-  talkModalIcsBtn?.addEventListener("click", () => {
-    const item = data.schedule.find((entry) => entry.id === activeModalTalkId);
-    if (item) downloadTalkICS(item);
-  });
-
   talkModalPrevBtn?.addEventListener("click", () => {
     const idx = talkSequence.indexOf(activeModalTalkId);
     if (idx > 0) openTalkModal(talkSequence[idx - 1]);
@@ -450,13 +335,11 @@
   function renderSchedule() {
     if (!listEl) return;
     const t = data.i18n[currentLang];
-    const filtered = data.schedule.filter(matchesFilters);
     listEl.innerHTML = "";
 
-    if (emptyEl) emptyEl.hidden = filtered.length > 0;
     const showLocalTz = visitorTz !== data.event.timezone;
 
-    filtered.forEach((item) => {
+    data.schedule.forEach((item) => {
       const card = document.createElement("article");
       card.className = `schedule-card${item.isBreak ? " is-break" : ""}`;
       card.id = `schedule-item-${item.id}`;
@@ -610,35 +493,6 @@
     });
   }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeLab = btn.dataset.labFilter || "all";
-      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      renderSchedule();
-    });
-  });
-
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderSchedule();
-    });
-  }
-
-  if (clearFiltersBtn) {
-    clearFiltersBtn.addEventListener("click", () => {
-      activeLab = "all";
-      searchQuery = "";
-      if (searchInput) searchInput.value = "";
-      filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.labFilter === "all"));
-      renderSchedule();
-    });
-  }
-
-  if (downloadAllBtn) {
-    downloadAllBtn.addEventListener("click", downloadEventICS);
-  }
-
   updateTimezoneStrip();
   updateGoogleCalendarLink();
   renderSchedule();
@@ -646,9 +500,6 @@
   window.ScheduleAPI = {
     updateLanguage(lang) {
       currentLang = lang;
-      if (searchInput) {
-        searchInput.placeholder = data.i18n[lang].schedule.searchPlaceholder;
-      }
       updateTimezoneStrip();
       updateGoogleCalendarLink();
       renderSchedule();
@@ -658,7 +509,6 @@
         if (currentItem) renderTalkModal(currentItem);
       }
     },
-    downloadEventICS,
     openTalkModal,
   };
 })();

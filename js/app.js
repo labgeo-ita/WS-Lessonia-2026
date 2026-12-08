@@ -25,13 +25,11 @@
   const navRegisterBtn = document.getElementById("navRegisterBtn");
   const mobileRegisterBtn = document.getElementById("mobileRegisterBtn");
   const heroRegisterBtn = document.getElementById("heroRegisterBtn");
-  const heroCalendarBtn = document.getElementById("heroCalendarBtn");
   const venueMeetBtn = document.getElementById("venueMeetBtn");
 
   const registerModal = document.getElementById("registerModal");
   const modalCloseX = document.getElementById("modalCloseX");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
-  const modalSaveCalBtn = document.getElementById("modalSaveCalBtn");
 
   function getDictValue(dict, path) {
     return path.split(".").reduce((acc, part) => (acc ? acc[part] : undefined), dict);
@@ -170,8 +168,6 @@
     else handleRegistrationClick();
   });
 
-  heroCalendarBtn?.addEventListener("click", () => window.ScheduleAPI?.downloadEventICS());
-  modalSaveCalBtn?.addEventListener("click", () => window.ScheduleAPI?.downloadEventICS());
   modalCloseX?.addEventListener("click", closeModal);
   modalCloseBtn?.addEventListener("click", closeModal);
 
