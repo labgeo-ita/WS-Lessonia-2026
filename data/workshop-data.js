@@ -21,7 +21,7 @@ window.WORKSHOP_DATA = {
 
     // <--- ATUALIZE AQUI: Data/hora oficial no formato ISO-8601 com fuso (-03:00 BRT)
     dateISO: "2026-12-18T08:30:00-03:00",
-    endISO: "2026-12-18T11:30:00-03:00",
+    endISO: "2026-12-18T11:45:00-03:00",
     timezone: "America/Sao_Paulo",
 
     // <--- ATUALIZE AQUI: Link público do Google Forms (`viewform`)
@@ -68,9 +68,9 @@ window.WORKSHOP_DATA = {
         ctaPreviewRegister: "Inscrever-se (Em breve)",
         ctaGoogleCal: "Google Calendar",
         metaDateLabel: "Data",
-        metaDateValue: "18 de dezembro, 08:30 – 11:30 BRT",
+        metaDateValue: "18 de dezembro, 08:30 – 11:45 BRT",
         metaTimeLabel: "Horário (BRT)",
-        metaTimeValue: "08:30 – 11:30",
+        metaTimeValue: "08:30 – 11:45",
         metaLangLabel: "Apresentação",
         metaLangValue: "Em inglês",
         metaFormatLabel: "Local (Híbrido)",
@@ -80,6 +80,7 @@ window.WORKSHOP_DATA = {
         heading: "Sobre o Evento",
         p1: "O WS LESSONIA reúne pesquisadores do LabGeo (IEI-ITA) e do LabGE (IEE-ITA) para discutir ciência de fronteira utilizando dados de Radar de Abertura Sintética (SAR) orbital de altíssima resolução espacial e temporal da constelação de nanossatélites ICEYE. Os temas abrangem desde o diagnóstico de patologias em pavimentos de pistas de pouso, modelagem de alagamentos em aeroporto até o monitoramento de subsidência em obras do Metrô de São Paulo e mapeamento de fraturas em geleiras na Antártida.",
         p2: "Os projetos integradores por trás dessas pesquisas são dois Acordos de Compensação Tecnológica (OFFSET) entre o ITA e a ICEYE, associados ao Projeto LESSONIA 1 entre a Força Aérea Brasileira (FAB) e a ICEYE — com foco no desenvolvimento de algoritmos de processamento de imagens SAR (Líder: Prof. Machado) e aplicações (Líder: Prof. Arraut) de relevância para o ITA, a FAB e a sociedade.",
+        p3: "Com o intuito de fomentar a evolução científica pela troca de ideias, neste ano as palestras serão de 10 min seguidas de 10 min de discussão. Ao final da última apresentação, mais 20 min de discussão geral. Fazer perguntas ou críticas construtivas será não só permitido, mas incentivado por seu papel importantíssimo na evolução científica de cada pesquisa.",
       },
       schedule: {
         heading: "Programação",
@@ -127,7 +128,7 @@ window.WORKSHOP_DATA = {
         title: "Inscrições para a próxima edição em breve!",
         badge: "Edição 2026 • Em preparação",
         body1: "O formulário oficial de inscrição no Google Forms para o WS LESSONIA 2026 está sendo finalizado pela organização.",
-        body2: "Você já pode salvar a data (18 de dezembro, 08:30 – 11:30 BRT) no seu calendário pessoal.",
+        body2: "Você já pode salvar a data (18 de dezembro, 08:30 – 11:45 BRT) no seu calendário pessoal.",
         btnClose: "Fechar",
       },
       footer: {
@@ -158,9 +159,9 @@ window.WORKSHOP_DATA = {
         ctaPreviewRegister: "Register (Coming Soon)",
         ctaGoogleCal: "Google Calendar",
         metaDateLabel: "Date",
-        metaDateValue: "December 18th, 08:30 – 11:30 BRT",
+        metaDateValue: "December 18th, 08:30 – 11:45 BRT",
         metaTimeLabel: "Time (BRT)",
-        metaTimeValue: "08:30 – 11:30",
+        metaTimeValue: "08:30 – 11:45",
         metaLangLabel: "Presentation",
         metaLangValue: "In English",
         metaFormatLabel: "Location (Hybrid)",
@@ -170,6 +171,7 @@ window.WORKSHOP_DATA = {
         heading: "About the Event",
         p1: "WS LESSONIA brings together researchers from LabGeo (IEI-ITA) and LabGE (IEE-ITA) to discuss cutting-edge science using very-high spatial and temporal resolution orbital Synthetic Aperture Radar (SAR) data from the ICEYE nano-satellite constellation. Topics range from diagnosing pavement distress on runways and modeling airport flooding to monitoring ground subsidence from São Paulo Metro tunneling works and mapping glacier fractures in Antarctica.",
         p2: "The meta-projects unifying all these research endeavors are two OFFSET Agreements between ITA and ICEYE associated to the LESSONIA 1 Project between the Brazilian Air Force (FAB) and ICEYE. The aim is to use ICEYE data to develop SAR image processing algorithms (Leader: Prof. Machado) and applications (Leader: Prof. Arraut) of relevance for ITA, FAB, and society in general.",
+        p3: "To foster scientific progress through the exchange of ideas, this year each talk will consist of a 10-minute presentation followed by 10 minutes of discussion. At the end of the last presentation, there will be an additional 20 minutes of general discussion. Asking questions and offering constructive criticism is not only welcome, but strongly encouraged for its vital role in advancing each research project.",
       },
       schedule: {
         heading: "Schedule",
@@ -217,7 +219,7 @@ window.WORKSHOP_DATA = {
         title: "Registration for the next edition opens soon!",
         badge: "2026 Edition • In preparation",
         body1: "The official Google Forms registration page for WS LESSONIA 2026 is being finalized by the organizers.",
-        body2: "Meanwhile, you can save the event date (December 18th, 08:30 – 11:30 BRT) to your calendar.",
+        body2: "Meanwhile, you can save the event date (December 18th, 08:30 – 11:45 BRT) to your calendar.",
         btnClose: "Close",
       },
       footer: {
@@ -231,8 +233,8 @@ window.WORKSHOP_DATA = {
   },
 
   /**
-   * Programação oficial dos palestrantes (18/12/2026, 08:30 – 11:30 BRT)
-   * Bruna -> Ezequiel -> Kaian -> Coffee Break (30 min) -> Aluizio -> Leon
+   * Programação oficial dos palestrantes (18/12/2026, 08:30 – 11:45 BRT)
+   * Bruna -> Ezequiel -> Kaian -> Coffee Break (30 min) -> Aluizio -> Leon -> Renato (LabGE)
    * <--- ATUALIZE AQUI para trocar fotos, resumos e slides
    */
   schedule: [
@@ -351,7 +353,7 @@ window.WORKSHOP_DATA = {
       endISO: "2026-12-18T09:45:00-03:00",
       lab: "labgeo",
       isBreak: false,
-      abstractIsPlaceholder: true,
+      abstractIsPlaceholder: false,
       speaker: "Dr. Kaian Fernandes Shahateet (LabGeo)",
       initials: "KS",
       photoUrl: "assets/speakers/kaian.png",
@@ -370,12 +372,12 @@ window.WORKSHOP_DATA = {
       },
       track: { pt: "Espaço Aéreo & SAR Banda-X", en: "Airspace & X-Band SAR" },
       abstract: {
-        pt: "Resumo em elaboração: Esta apresentação abordará a medição de altura de obstáculos artificiais no espaço aéreo utilizando imagens SAR Banda-X de altíssima resolução espacial. O resumo completo será inserido em breve.",
-        en: "Abstract coming soon: This talk will cover the height measurement of artificial airspace obstacles using very-high spatial resolution Band-X SAR imagery. The full technical abstract will be added soon.",
+        pt: "Torres e antenas próximas a aeródromos representam um risco para as aeronaves. A regulamentação brasileira exige que os operadores levantem sua altura com acurácia vertical de 1 m, um processo lento e custoso em campo. Esta palestra apresenta uma prova de conceito que mede a altura dessas estruturas a partir de imagens individuais de satélite radar, utilizando o deslocamento entre a base e o topo de cada estrutura. O método foi testado em torres próximas ao aeródromo de São José dos Campos com imagens ICEYE em Banda X no modo Spotlight. As alturas estimadas por radar concordaram com medições de estação total com diferença quadrática média (RMS) de 0,86 m. Também serão discutidos os limites atuais do método e os próximos passos: validação em campo e aprendizado de máquina para detecção e medição automáticas.",
+        en: "Towers and antennas near aerodromes are a hazard to aircraft. Brazilian regulations require operators to survey their height to 1 m vertical accuracy, which is slow and costly to do in the field. This talk presents a proof of concept that measures their height from individual images of radar satellite, using the offset between the base and the top of each structure. We tested it on towers near São José dos Campos aerodrome with ICEYE X-band spotlight images. The radar heights matched total-station measurements with a root-mean-square difference of 0.86 m. We will also discuss the method's current limits and the next steps: field validation and machine learning for automatic detection and measurement.",
       },
       keywords: {
-        pt: ["Espaço Aéreo", "Obstáculos Artificiais", "SAR Banda-X", "Altíssima Resolução"],
-        en: ["Airspace", "Artificial Obstacles", "Band-X SAR", "Very-High Resolution"],
+        pt: ["Obstáculos Artificiais", "Aeródromos", "ICEYE Banda-X", "Spotlight", "Machine Learning"],
+        en: ["Artificial Obstacles", "Aerodromes", "ICEYE X-Band", "Spotlight", "Machine Learning"],
       },
     },
     {
@@ -391,14 +393,14 @@ window.WORKSHOP_DATA = {
       initials: "☕",
       photoUrl: "",
       role: { pt: "Intervalo & Networking", en: "Break & Networking" },
-      affiliation: "Foyer do Auditório Armel Picquenard — ITA",
+      affiliation: "",
       lattesLinks: [],
       slidesUrl: "",
       title: {
         pt: "Coffee Break",
         en: "Coffee Break",
       },
-      track: { pt: "Intervalo", en: "Break" },
+      track: { pt: "Networking", en: "Networking" },
       abstract: {
         pt: "Pausa de 30 minutos para integração entre pesquisadores do LabGeo, LabGE, convidados e participantes.",
         en: "30-minute coffee break for informal discussions between LabGeo, LabGE, guests, and attendees.",
@@ -462,8 +464,8 @@ window.WORKSHOP_DATA = {
       ],
       slidesUrl: "",
       title: {
-        pt: "LESSONIA: Methodology for Airport Site Selection in Antarctica (MESA-Antarctica)",
-        en: "LESSONIA: Methodology for Airport Site Selection in Antarctica (MESA-Antarctica)",
+        pt: "Methodology for Airport Site Selection in Antarctica (MESA-Antarctica)",
+        en: "Methodology for Airport Site Selection in Antarctica (MESA-Antarctica)",
       },
       track: { pt: "Criosfera & Sítios Aeroportuários", en: "Cryosphere & Airport Site Selection" },
       abstract: {
@@ -476,11 +478,46 @@ window.WORKSHOP_DATA = {
       },
     },
     {
-      id: "discussion",
+      id: "talk-labge-1",
       startTime: "10:55",
       endTime: "11:15",
       startISO: "2026-12-18T10:55:00-03:00",
       endISO: "2026-12-18T11:15:00-03:00",
+      lab: "labge",
+      isBreak: false,
+      abstractIsPlaceholder: false,
+      speaker: "Prof. Renato Machado (LabGE)",
+      initials: "RM",
+      photoUrl: "assets/speakers/renato.png",
+      role: {
+        pt: "Professor de Engenharia Eletrônica e Coordenador do LabGE — ITA",
+        en: "Professor of Electronic Engineering and LabGE Coordinator (ITA)",
+      },
+      affiliation: "Professor of Electronic Engineering and LabGE Coordinator (ITA)",
+      lattesLinks: [
+        { label: "Lattes CV", url: "https://busca-cv-lattes.cnpq.br/curriculo/2684900317624442" },
+      ],
+      slidesUrl: "",
+      title: {
+        pt: "Applications of Image Processing Techniques to SAR Data",
+        en: "Applications of Image Processing Techniques to SAR Data",
+      },
+      track: { pt: "Processamento de Imagens SAR", en: "SAR Image Processing" },
+      abstract: {
+        pt: "Panorama das pesquisas e aplicações desenvolvidas no Laboratório de Guerra Eletrônica (LabGE / IEE-ITA) em técnicas de processamento de imagens, detecção de mudanças, segmentação e aprendizado de máquina aplicadas a dados SAR orbitais no âmbito do Projeto LESSONIA.",
+        en: "Overview of ongoing research and applications developed at the Electronic Warfare Laboratory (LabGE / IEE-ITA) on image processing techniques, change detection, segmentation, and machine learning applied to orbital SAR data under the LESSONIA Project.",
+      },
+      keywords: {
+        pt: ["Processamento de Imagens", "SAR", "LabGE", "LESSONIA"],
+        en: ["Image Processing", "SAR", "LabGE", "LESSONIA"],
+      },
+    },
+    {
+      id: "discussion",
+      startTime: "11:15",
+      endTime: "11:35",
+      startISO: "2026-12-18T11:15:00-03:00",
+      endISO: "2026-12-18T11:35:00-03:00",
       lab: "general",
       isBreak: false,
       abstractIsPlaceholder: false,
@@ -510,10 +547,10 @@ window.WORKSHOP_DATA = {
     },
     {
       id: "closing",
-      startTime: "11:15",
-      endTime: "11:30",
-      startISO: "2026-12-18T11:15:00-03:00",
-      endISO: "2026-12-18T11:30:00-03:00",
+      startTime: "11:35",
+      endTime: "11:45",
+      startISO: "2026-12-18T11:35:00-03:00",
+      endISO: "2026-12-18T11:45:00-03:00",
       lab: "general",
       isBreak: false,
       abstractIsPlaceholder: false,
