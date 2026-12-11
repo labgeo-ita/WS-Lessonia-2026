@@ -444,32 +444,38 @@
         mainDiv.appendChild(titleBtn);
       }
 
-      const speakerRow = document.createElement("div");
-      speakerRow.className = "schedule-speaker-row";
-
-      const speakerSpan = document.createElement("span");
-      speakerSpan.className = "schedule-speaker";
-      speakerSpan.textContent = item.speaker || item.affiliation;
-      speakerRow.appendChild(speakerSpan);
-
+      const speakerText = item.speaker || item.affiliation || "";
       const lattesLinks = getLattesArray(item);
-      if (lattesLinks.length) {
-        const linksWrap = document.createElement("div");
-        linksWrap.className = "schedule-inline-links";
-        lattesLinks.forEach((lnk) => {
-          const a = document.createElement("a");
-          a.className = "lattes-chip";
-          a.href = lnk.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = lnk.label;
-          a.addEventListener("click", (e) => e.stopPropagation());
-          linksWrap.appendChild(a);
-        });
-        speakerRow.appendChild(linksWrap);
-      }
 
-      mainDiv.appendChild(speakerRow);
+      if (speakerText || lattesLinks.length) {
+        const speakerRow = document.createElement("div");
+        speakerRow.className = "schedule-speaker-row";
+
+        if (speakerText) {
+          const speakerSpan = document.createElement("span");
+          speakerSpan.className = "schedule-speaker";
+          speakerSpan.textContent = speakerText;
+          speakerRow.appendChild(speakerSpan);
+        }
+
+        if (lattesLinks.length) {
+          const linksWrap = document.createElement("div");
+          linksWrap.className = "schedule-inline-links";
+          lattesLinks.forEach((lnk) => {
+            const a = document.createElement("a");
+            a.className = "lattes-chip";
+            a.href = lnk.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = lnk.label;
+            a.addEventListener("click", (e) => e.stopPropagation());
+            linksWrap.appendChild(a);
+          });
+          speakerRow.appendChild(linksWrap);
+        }
+
+        mainDiv.appendChild(speakerRow);
+      }
 
       row.appendChild(timeDiv);
       row.appendChild(avatarEl);
