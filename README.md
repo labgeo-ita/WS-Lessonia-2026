@@ -1,14 +1,14 @@
 # WS LESSONIA 2026 — ITA | LabGeo & LabGE
 
-Site estático limpo (**zero-build**: HTML5, CSS3 e JavaScript puro, sem dependências externas de runtime) nas cores institucionais do **ITA / LabGeo** (`#004586`, `#eef6fc`, `#f4f6f9`, `#333333`), com banner de imagem SAR Banda-X CSI ([assets/banner-sar.jpg](assets/banner-sar.jpg)) e animação discreta em canvas de satélites SAR em formação **TANDEM** (`js/tandem-bg.js`) para o **WS LESSONIA 2026** (**18 de dezembro, 08:30 – 11:30 BRT**, apresentações em inglês, formato híbrido: Presencial no ITA + Google Meet).
+Site estático limpo (**zero-build**: HTML5, CSS3 e JavaScript puro, sem dependências externas de runtime) nas cores institucionais do **ITA / LabGeo** (`#004586`, `#eef6fc`, `#f4f6f9`, `#333333`), com banner de imagem SAR Banda-X CSI ([assets/banner-sar.jpg](assets/banner-sar.jpg)) e animação discreta em canvas de satélites SAR em formação **TANDEM** (`js/tandem-bg.js`) para o **WS LESSONIA 2026** (**18 de dezembro, 08:30 – 11:45 BRT**, apresentações em inglês, formato híbrido: Presencial no ITA + Google Meet).
 
 ---
 
 ## O que está incluído
 
 - **Identidade visual ITA / LabGeo + TANDEM SAR**: cartões brancos translúcidos com destaque em azul institucional (`#004586`), banner oficial SAR CSI (`assets/banner-sar.jpg`), formação TANDEM discreta ao fundo (`js/tandem-bg.js`) e rodapé escuro (`#333333`).
-- **Programação interativa (`08:30 – 11:30 BRT`)** (`js/schedule.js`):
-  - Palestras do LabGeo (Bruna, Ezequiel, Kaian, Aluizio e Leon) com Abertura/Encerramento com Prof. Eduardo Arraut (LabGeo) e Prof. Renato Machado (LabGE);
+- **Programação interativa (`08:30 – 11:45 BRT`)** (`js/schedule.js`):
+  - Palestras do LabGeo (Bruna, Ezequiel, Kaian, Aluizio e Leon) e apresentação institucional/técnica do LabGE (**Prof. Renato Machado**), além de Abertura e Encerramento com Prof. Eduardo Arraut (LabGeo) e Prof. Renato Machado (LabGE);
   - Avatares e modal interativo com as fotos dos palestrantes em `assets/speakers/*.png` (suporte a foto única e dupla na Abertura/Encerramento), links Lattes CV, resumo completo multiparágrafo, palavras-chave e navegação Anterior/Próxima;
   - Atalho direto para adicionar ao **Google Calendar**;
   - Detecção automática de fuso horário local quando diferente de Brasília (`BRT / UTC-3`).
