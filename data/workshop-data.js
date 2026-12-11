@@ -499,8 +499,8 @@ window.WORKSHOP_DATA = {
       ],
       slidesUrl: "",
       title: {
-        pt: "Applications of Image Processing Techniques to SAR Data",
-        en: "Applications of Image Processing Techniques to SAR Data",
+        pt: "Applications of Image Processing Techniques for SAR Data",
+        en: "Applications of Image Processing Techniques for SAR Data",
       },
       track: { pt: "Processamento de Imagens SAR", en: "SAR Image Processing" },
       abstract: {
