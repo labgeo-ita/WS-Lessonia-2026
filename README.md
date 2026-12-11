@@ -1,14 +1,14 @@
 # WS LESSONIA 2026 — ITA | LabGeo & LabGE
 
-Site estático limpo (**zero-build**: HTML5, CSS3 e JavaScript puro, sem dependências externas de runtime) nas cores institucionais do **ITA / LabGeo** (`#004586`, `#eef6fc`, `#f4f6f9`, `#333333`), com banner de imagem SAR Banda-X CSI ([assets/banner-sar.jpg](assets/banner-sar.jpg)) e animação discreta em canvas de satélites SAR em formação **TANDEM** (`js/tandem-bg.js`) para o **WS LESSONIA 2026** (**18 de dezembro, 09:00 – 12:00 BRT**, apresentações em inglês, formato híbrido: Presencial no ITA + Google Meet).
+Site estático limpo (**zero-build**: HTML5, CSS3 e JavaScript puro, sem dependências externas de runtime) nas cores institucionais do **ITA / LabGeo** (`#004586`, `#eef6fc`, `#f4f6f9`, `#333333`), com banner de imagem SAR Banda-X CSI ([assets/banner-sar.jpg](assets/banner-sar.jpg)) e animação discreta em canvas de satélites SAR em formação **TANDEM** (`js/tandem-bg.js`) para o **WS LESSONIA 2026** (**18 de dezembro, 08:30 – 11:30 BRT**, apresentações em inglês, formato híbrido: Presencial no ITA + Google Meet).
 
 ---
 
 ## O que está incluído
 
 - **Identidade visual ITA / LabGeo + TANDEM SAR**: cartões brancos translúcidos com destaque em azul institucional (`#004586`), banner oficial SAR CSI (`assets/banner-sar.jpg`), formação TANDEM discreta ao fundo (`js/tandem-bg.js`) e rodapé escuro (`#333333`).
-- **Programação interativa (`09:00 – 12:00 BRT`)** (`js/schedule.js`):
-  - Palestras do LabGeo (Bruna, Ezequiel, Kaian, Leon e Aluizio) ordenadas por escala espacial e Abertura/Encerramento com Prof. Eduardo Arraut (LabGeo) e Prof. Renato Machado (LabGE);
+- **Programação interativa (`08:30 – 11:30 BRT`)** (`js/schedule.js`):
+  - Palestras do LabGeo (Bruna, Ezequiel, Kaian, Aluizio e Leon) com Abertura/Encerramento com Prof. Eduardo Arraut (LabGeo) e Prof. Renato Machado (LabGE);
   - Avatares e modal interativo com as fotos dos palestrantes em `assets/speakers/*.png` (suporte a foto única e dupla na Abertura/Encerramento), links Lattes CV, resumo completo multiparágrafo, palavras-chave e navegação Anterior/Próxima;
   - Atalho direto para adicionar ao **Google Calendar**;
   - Detecção automática de fuso horário local quando diferente de Brasília (`BRT / UTC-3`).
@@ -26,7 +26,7 @@ Todo o conteúdo editável fica centralizado em **`data/workshop-data.js`** (pro
    - Defina `isDraft: false` quando fotos e resumos finais estiverem confirmados.
    - Cole ou atualize a URL do **Google Forms** em `registrationUrl` e o link da sala em `meetUrl` se necessário.
 2. **Palestrantes, fotos e resumos (`schedule` em `data/workshop-data.js`)**:
-   - As fotos dos palestrantes ficam em **`assets/speakers/`** (`bruna.png`, `ezequiel.png`, `kaian.png`, `leon.png`, `aluizio.png`, `arraut.png`, `renato.png`) e são referenciadas via `photoUrl` ou `photoUrls` (lista para abertura/encerramento). Enquanto estiver vazio `""`, o modal exibe automaticamente um monograma estilizado.
+   - As fotos dos palestrantes ficam em **`assets/speakers/`** (`bruna.png`, `ezequiel.png`, `kaian.png`, `aluizio.png`, `leon.png`, `arraut.png`, `renato.png`) e são referenciadas via `photoUrl` ou `photoUrls` (lista para abertura/encerramento). Enquanto estiver vazio `""`, o modal exibe automaticamente um monograma estilizado.
    - Atualize `abstract` (use `\n\n` para separar parágrafos), defina `abstractIsPlaceholder: false`, adicione `slidesUrl` após o evento e ajuste `lattesLinks`.
 
 ---
