@@ -84,7 +84,10 @@
     visitorTzEl.textContent = `${t.schedule.tzVisitorPrefix} ${visitorTz}`;
   }
 
-  function labBadgeLabel(lab) {
+  function labBadgeLabel(lab, item) {
+    if (item && item.badgeLabel) {
+      return item.badgeLabel[currentLang] || item.badgeLabel.pt || "";
+    }
     if (lab === "labgeo") return "LabGeo (IEI)";
     if (lab === "labge") return "LabGE (IEE)";
     if (lab === "break") return currentLang === "pt" ? "Intervalo" : "Break";
@@ -189,7 +192,7 @@
 
     if (talkModalLabBadge) {
       talkModalLabBadge.className = `lab-badge ${item.lab}`;
-      talkModalLabBadge.textContent = labBadgeLabel(item.lab);
+      talkModalLabBadge.textContent = labBadgeLabel(item.lab, item);
     }
 
     if (talkModalTime) {
@@ -410,7 +413,7 @@
 
       const labBadge = document.createElement("span");
       labBadge.className = `lab-badge ${item.lab}`;
-      labBadge.textContent = labBadgeLabel(item.lab);
+      labBadge.textContent = labBadgeLabel(item.lab, item);
       headDiv.appendChild(labBadge);
 
       const trackSpan = document.createElement("span");
