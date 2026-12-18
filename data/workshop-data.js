@@ -319,7 +319,7 @@ window.WORKSHOP_DATA = {
       lab: "labge",
       isBreak: false,
       abstractIsPlaceholder: false,
-      speaker: "Maj. Rodolfo Norio Toma (LabGE)",
+      speaker: "Ten. Cel. Rodolfo Norio Toma (LabGE)",
       initials: "RT",
       photoUrl: "assets/speakers/rodolfo.png",
       role: {
